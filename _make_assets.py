@@ -176,7 +176,7 @@ y = section("SUMMARY", y)
 c.setFont("Times-Roman", 9.6)
 c.setFillColor(ink)
 summary = (
-    "Detail-oriented Quality Assurance Engineer with product QA experience at SpaceXAI on Grok "
+    "Detail-oriented Quality Assurance Engineer with product QA experience at spaceXSI on Grok "
     "mobile and web. Strong in functional, regression, compatibility, exploratory, and localization QA, "
     "plus clear defect tracking. Python developer shipping secure Flask products (CyberSuite, SubGuard) "
     "with Google Professional cybersecurity credentials."
@@ -204,41 +204,41 @@ y = draw_wrap(summary, y) - 6
 
 y = section("EXPERIENCE", y)
 c.setFont("Times-Bold", 10)
-c.drawString(left, y, "SpaceXAI")
+c.drawString(left, y, "spaceXSI (SpaceX Super Intelligence)")
 c.setFont("Times-Italic", 9.5)
-c.drawRightString(right, y, "Dec 2025 – Present  |  Remote")
+c.drawRightString(right, y, "Dec 2025 – Present  |  Palo Alto, CA (Remote)")
 y -= 13
 c.setFont("Times-Bold", 10)
-c.drawString(left, y, "Product QA")
+c.drawString(left, y, "Product Quality Assurance")
 y -= 13
 c.setFont("Times-Roman", 9.5)
 y = draw_wrap(
-    "QA for the Grok Android application: feature validation across form factors, screen sizes, "
-    "and OS versions; exploratory and regression testing; detailed defect tracking.",
+    "Contribute to QA for Grok across web and mobile: testing new features, identifying bugs, "
+    "writing detailed reproduction steps, and partnering with engineers for reliable releases.",
     y, 12, 9.5
 ) - 4
 c.setFont("Times-Bold", 10)
-c.drawString(left, y, "Multilingual Localization Specialist")
+c.drawString(left, y, "Localization Tutor")
 c.setFont("Times-Italic", 9.5)
-c.drawRightString(right, y, "Nov 2025 – Present")
+c.drawRightString(right, y, "Nov 2025 – Dec 2025  |  2 mos")
 y -= 13
 c.setFont("Times-Roman", 9.5)
 y = draw_wrap(
-    "Localizing X/Grok interface strings into Gujarati and checking linguistic accuracy and UI rendering across locales.",
+    "Translated app content into Gujarati, verified cultural and linguistic accuracy, and ensured clean local-language UI rendering.",
     y, 12, 9.5
 ) - 8
 
 c.setFont("Times-Bold", 10)
-c.drawString(left, y, "Independent practice")
+c.drawString(left, y, "Self-Employed")
 c.setFont("Times-Italic", 9.5)
-c.drawRightString(right, y, "Jan 2021 – Apr 2026")
+c.drawRightString(right, y, "Jan 2021 – Apr 2026  |  5 yrs 4 mos")
 y -= 13
 c.setFont("Times-Bold", 10)
-c.drawString(left, y, "Python Developer & Security QA Analyst")
+c.drawString(left, y, "Cybersecurity Projects & Blue Team Focus | Python Web Developer")
 y -= 13
 c.setFont("Times-Roman", 9.5)
 y = draw_wrap(
-    "Built and shipped Flask/Django apps with functional testing; OWASP-oriented security QA; "
+    "Built and shipped Flask/Django apps with functional testing; OWASP-oriented security QA and cryptography; "
     "Python security tooling; homelab for Linux hardening.",
     y, 12, 9.5
 ) - 8
