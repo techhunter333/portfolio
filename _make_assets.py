@@ -158,18 +158,42 @@ def section(title, yy):
     rule(yy - 3)
     return yy - 15
 
+from reportlab.pdfbase.pdfmetrics import stringWidth
+
+def draw_centered_segments(segments, yy, font_name, size, color):
+    total_w = sum(stringWidth(txt, font_name, size) for txt, _ in segments)
+    x = (W - total_w) / 2
+    c.setFont(font_name, size)
+    for txt, url in segments:
+        seg_w = stringWidth(txt, font_name, size)
+        c.setFillColor(color)
+        c.drawString(x, yy, txt)
+        if url:
+            c.setStrokeColor(color)
+            c.setLineWidth(0.45)
+            c.line(x, yy - 1.6, x + seg_w, yy - 1.6)
+            c.linkURL(url, (x, yy - 2.5, x + seg_w, yy + size), relative=0)
+        x += seg_w
+
 c.setFillColor(ink)
 c.setFont("Times-Bold", 20)
 c.drawCentredString(W / 2, y, "JAIMIN RANA")
 y -= 14
-c.setFont("Times-Roman", 9.5)
-c.setFillColor(mute)
-c.drawCentredString(W / 2, y, "Surat, India  |  https://optimusbot.dev  |  https://www.cybersuite.in")
+draw_centered_segments([
+    ("Surat, India  |  ", None),
+    ("https://optimusbot.dev", "https://optimusbot.dev/"),
+    ("  |  ", None),
+    ("https://www.cybersuite.in", "https://www.cybersuite.in/"),
+], y, "Times-Roman", 9.5, mute)
 y -= 13
-c.setFillColor(ink)
-c.setFont("Times-Roman", 9.2)
-contact = "7600222251   ·   techhunter333@proton.me   ·   linkedin.com/in/jaimin-r-cyber   ·   github.com/techhunter333"
-c.drawCentredString(W / 2, y, contact)
+draw_centered_segments([
+    ("7600222251   ·   ", None),
+    ("techhunter333@proton.me", "mailto:techhunter333@proton.me"),
+    ("   ·   ", None),
+    ("linkedin.com/in/jaimin-r-cyber", "https://www.linkedin.com/in/jaimin-r-cyber/"),
+    ("   ·   ", None),
+    ("github.com/techhunter333", "https://github.com/techhunter333"),
+], y, "Times-Roman", 9.2, ink)
 y -= 18
 
 y = section("SUMMARY", y)
@@ -181,7 +205,6 @@ summary = (
     "paired with Python/Flask development (CyberSuite, SubGuard) and Google Professional cybersecurity credentials."
 )
 # simple wrap
-from reportlab.pdfbase.pdfmetrics import stringWidth
 def draw_wrap(text, yy, leading=11.5, size=9.2):
     words = text.split()
     line = ""
@@ -257,16 +280,19 @@ y = draw_wrap(
 ) - 6
 
 y = section("PROJECTS", y)
-for title, body in [
-    ("CyberSuite  |  cybersuite.in",
+for title, url, body in [
+    ("CyberSuite  |  cybersuite.in", "https://www.cybersuite.in/",
      "Production cybersecurity platform: modular Flask tools for crypto, hashing, secure paste, file locker, OTP."),
-    ("SubGuard  |  local-first subscriptions",
+    ("SubGuard  |  local-first subscriptions", "https://github.com/techhunter333/subguard",
      "Renewals, budgets, analytics, import/export, command palette; security-hardened Flask + SQLite."),
-    ("Expense Tracker",
+    ("Expense Tracker", "https://github.com/techhunter333/expense-tracker-app",
      "Personal finance app with budgets, charts, and monochrome dark/light UI."),
 ]:
     c.setFont("Times-Bold", 9.4)
+    c.setFillColor(ink)
     c.drawString(left, y, title)
+    tw = stringWidth(title, "Times-Bold", 9.4)
+    c.linkURL(url, (left, y - 2, left + tw, y + 10), relative=0)
     y -= 11
     y = draw_wrap(body, y, 11, 9.0) - 3
 
