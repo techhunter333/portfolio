@@ -137,53 +137,52 @@ W, H = letter
 ink = HexColor("#111111")
 mute = HexColor("#444444")
 rule_color = HexColor("#222222")
-left = 0.7 * inch
-right = W - 0.7 * inch
-y = H - 0.62 * inch
+left = 0.65 * inch
+right = W - 0.65 * inch
+y = H - 0.48 * inch
 
 def rule(yy):
     c.setStrokeColor(rule_color)
-    c.setLineWidth(0.8)
+    c.setLineWidth(0.75)
     c.line(left, yy, right, yy)
 
 def h1(text, yy):
     c.setFillColor(ink)
-    c.setFont("Times-Bold", 22)
+    c.setFont("Times-Bold", 20)
     c.drawCentredString(W / 2, yy, text)
 
 def section(title, yy):
     c.setFillColor(ink)
-    c.setFont("Times-Bold", 11)
+    c.setFont("Times-Bold", 10.5)
     c.drawString(left, yy, title)
-    rule(yy - 4)
-    return yy - 18
+    rule(yy - 3)
+    return yy - 15
 
 c.setFillColor(ink)
-c.setFont("Times-Bold", 22)
+c.setFont("Times-Bold", 20)
 c.drawCentredString(W / 2, y, "JAIMIN RANA")
-y -= 16
-c.setFont("Times-Roman", 10)
+y -= 14
+c.setFont("Times-Roman", 9.5)
 c.setFillColor(mute)
 c.drawCentredString(W / 2, y, "Surat, India  |  https://optimusbot.dev  |  https://www.cybersuite.in")
-y -= 14
+y -= 13
 c.setFillColor(ink)
-c.setFont("Times-Roman", 9.5)
+c.setFont("Times-Roman", 9.2)
 contact = "7600222251   ·   techhunter333@proton.me   ·   linkedin.com/in/jaimin-r-cyber   ·   github.com/techhunter333"
 c.drawCentredString(W / 2, y, contact)
-y -= 22
+y -= 18
 
 y = section("SUMMARY", y)
-c.setFont("Times-Roman", 9.6)
+c.setFont("Times-Roman", 9.2)
 c.setFillColor(ink)
 summary = (
-    "Detail-oriented Quality Assurance Engineer with product QA experience at spaceXSI on Grok "
-    "mobile and web. Strong in functional, regression, compatibility, exploratory, and localization QA, "
-    "plus clear defect tracking. Python developer shipping secure Flask products (CyberSuite, SubGuard) "
-    "with Google Professional cybersecurity credentials."
+    "Detail-oriented Product QA with experience across Grok web & mobile at spaceXSI, AI data engineering at Labelbox, "
+    "and software QA at Testbytes. Strong in functional, regression, compatibility, exploratory, and localization QA, "
+    "paired with Python/Flask development (CyberSuite, SubGuard) and Google Professional cybersecurity credentials."
 )
 # simple wrap
 from reportlab.pdfbase.pdfmetrics import stringWidth
-def draw_wrap(text, yy, leading=13, size=9.6):
+def draw_wrap(text, yy, leading=11.5, size=9.2):
     words = text.split()
     line = ""
     c.setFont("Times-Roman", size)
@@ -200,48 +199,62 @@ def draw_wrap(text, yy, leading=13, size=9.6):
         yy -= leading
     return yy
 
-y = draw_wrap(summary, y) - 6
+y = draw_wrap(summary, y) - 5
 
 y = section("EXPERIENCE", y)
-c.setFont("Times-Bold", 10)
+c.setFont("Times-Bold", 9.5)
 c.drawString(left, y, "spaceXSI (SpaceX Super Intelligence)")
-c.setFont("Times-Italic", 9.5)
+c.setFont("Times-Italic", 9.0)
 c.drawRightString(right, y, "Dec 2025 – Present  |  Palo Alto, CA (Remote)")
-y -= 13
-c.setFont("Times-Bold", 10)
+y -= 11.5
+c.setFont("Times-Bold", 9.3)
 c.drawString(left, y, "Product Quality Assurance")
-y -= 13
-c.setFont("Times-Roman", 9.5)
+y -= 11.5
 y = draw_wrap(
     "Contribute to QA for Grok across web and mobile: testing new features, identifying bugs, "
     "writing detailed reproduction steps, and partnering with engineers for reliable releases.",
-    y, 12, 9.5
-) - 4
-c.setFont("Times-Bold", 10)
+    y, 11, 9.0
+) - 3
+c.setFont("Times-Bold", 9.3)
 c.drawString(left, y, "Localization Tutor")
-c.setFont("Times-Italic", 9.5)
+c.setFont("Times-Italic", 9.0)
 c.drawRightString(right, y, "Nov 2025 – Dec 2025  |  2 mos")
-y -= 13
-c.setFont("Times-Roman", 9.5)
+y -= 11.5
 y = draw_wrap(
     "Translated app content into Gujarati, verified cultural and linguistic accuracy, and ensured clean local-language UI rendering.",
-    y, 12, 9.5
-) - 8
+    y, 11, 9.0
+) - 5
 
-c.setFont("Times-Bold", 10)
-c.drawString(left, y, "Self-Employed")
-c.setFont("Times-Italic", 9.5)
-c.drawRightString(right, y, "Jan 2021 – Apr 2026  |  5 yrs 4 mos")
-y -= 13
-c.setFont("Times-Bold", 10)
-c.drawString(left, y, "Cybersecurity Projects & Blue Team Focus | Python Web Developer")
-y -= 13
-c.setFont("Times-Roman", 9.5)
+c.setFont("Times-Bold", 9.5)
+c.drawString(left, y, "Labelbox  |  AI Data Engineer (Part-time)")
+c.setFont("Times-Italic", 9.0)
+c.drawRightString(right, y, "Dec 2024 – Nov 2025  |  San Francisco, CA (Remote)")
+y -= 11.5
+y = draw_wrap(
+    "Curated and audited high-signal AI training datasets; reviewed model outputs against quality rubrics to surface edge cases.",
+    y, 11, 9.0
+) - 5
+
+c.setFont("Times-Bold", 9.5)
+c.drawString(left, y, "Testbytes  |  Software Quality Assurance Specialist (Part-time)")
+c.setFont("Times-Italic", 9.0)
+c.drawRightString(right, y, "Jan 2024 – Dec 2024  |  New York, US (Remote)")
+y -= 11.5
+y = draw_wrap(
+    "Executed functional, regression, and cross-platform QA across web and mobile software builds with clear defect tracking.",
+    y, 11, 9.0
+) - 5
+
+c.setFont("Times-Bold", 9.5)
+c.drawString(left, y, "Cybersecurity Projects & Blue Team Focus | Python Web Developer (Self-Employed)")
+c.setFont("Times-Italic", 9.0)
+c.drawRightString(right, y, "Jan 2021 – Jan 2024  |  Remote")
+y -= 11.5
 y = draw_wrap(
     "Built and shipped Flask/Django apps with functional testing; OWASP-oriented security QA and cryptography; "
     "Python security tooling; homelab for Linux hardening.",
-    y, 12, 9.5
-) - 8
+    y, 11, 9.0
+) - 6
 
 y = section("PROJECTS", y)
 for title, body in [
@@ -252,14 +265,12 @@ for title, body in [
     ("Expense Tracker",
      "Personal finance app with budgets, charts, and monochrome dark/light UI."),
 ]:
-    c.setFont("Times-Bold", 10)
+    c.setFont("Times-Bold", 9.4)
     c.drawString(left, y, title)
-    y -= 12
-    c.setFont("Times-Roman", 9.5)
-    y = draw_wrap(body, y, 12, 9.5) - 4
+    y -= 11
+    y = draw_wrap(body, y, 11, 9.0) - 3
 
 y = section("TECHNICAL SKILLS", y)
-c.setFont("Times-Roman", 9.4)
 skills = [
     ("QA & Testing:", "Functional · Regression · Mobile (Android) · Localization · Exploratory · Compatibility · Defect tracking · Penetration testing · OWASP Top 10"),
     ("Development:", "Python · Flask · Django · FastAPI · JavaScript · Git / GitHub"),
@@ -267,11 +278,10 @@ skills = [
     ("Data & Ops:", "PostgreSQL · MySQL · SQLite · Linux · Google Cloud IAM"),
 ]
 for lab, rest in skills:
-    c.setFont("Times-Bold", 9.4)
-    lw = stringWidth(lab + " ", "Times-Bold", 9.4)
+    c.setFont("Times-Bold", 9.0)
+    lw = stringWidth(lab + " ", "Times-Bold", 9.0)
     c.drawString(left, y, lab)
-    c.setFont("Times-Roman", 9.4)
-    # wrap rest after label
+    c.setFont("Times-Roman", 9.0)
     words = rest.split()
     buf = ""
     first = True
@@ -279,9 +289,9 @@ for lab, rest in skills:
     for w in words:
         trial = (buf + " " + w).strip()
         start = x0 if first else left
-        if stringWidth(trial, "Times-Roman", 9.4) > (right - start):
+        if stringWidth(trial, "Times-Roman", 9.0) > (right - start):
             c.drawString(start, y, buf)
-            y -= 12
+            y -= 11
             buf = w
             first = False
             x0 = left
@@ -289,40 +299,31 @@ for lab, rest in skills:
             buf = trial
     if buf:
         c.drawString(x0 if first else left, y, buf)
-        y -= 14
+        y -= 12.5
 
 y -= 2
 y = section("EDUCATION", y)
-c.setFont("Times-Bold", 10)
-c.drawString(left, y, "PP Savani University")
-c.setFont("Times-Italic", 9.5)
+c.setFont("Times-Bold", 9.4)
+c.drawString(left, y, "PP Savani University  —  Master of Computer Applications (MCA)")
+c.setFont("Times-Italic", 9.0)
 c.drawRightString(right, y, "2024 – 2026")
-y -= 12
-c.setFont("Times-Roman", 9.5)
-c.drawString(left, y, "Master of Computer Applications (MCA)")
-y -= 16
-c.setFont("Times-Bold", 10)
-c.drawString(left, y, "Veer Narmad South Gujarat University")
-c.setFont("Times-Italic", 9.5)
+y -= 13
+c.setFont("Times-Bold", 9.4)
+c.drawString(left, y, "Veer Narmad South Gujarat University  —  Bachelor of Computer Applications (BCA)")
+c.setFont("Times-Italic", 9.0)
 c.drawRightString(right, y, "2021 – 2024")
-y -= 12
-c.setFont("Times-Roman", 9.5)
-c.drawString(left, y, "Bachelor of Computer Applications (BCA)")
-y -= 18
+y -= 15
 
 y = section("CERTIFICATIONS", y)
 certs = [
-    "Google Cybersecurity Professional Certificate",
-    "Google Cloud Cybersecurity Professional Certificate",
-    "Google IT Support Professional Certificate",
-    "Gemini Certified Educator · Gemini Certified University Student",
-    "Google DeepMind  |  Build Your Own Small Language Model",
-    "Forage: Deloitte Cyber · Mastercard Cybersecurity · Tata Cybersecurity Analyst",
+    "Google Cybersecurity · Google Cloud Cybersecurity · Google IT Support Professional Certificates",
+    "Gemini Certified Educator · Gemini Certified University Student · Google DeepMind (Build Your Own SLM)",
+    "Forage Simulations: Deloitte Cyber · Mastercard Cybersecurity · Tata Cybersecurity Analyst",
 ]
-c.setFont("Times-Roman", 9.5)
+c.setFont("Times-Roman", 9.0)
 for item in certs:
     c.drawString(left, y, "•  " + item)
-    y -= 13
+    y -= 12
 
 c.save()
-print("wrote", ASSETS / "og.png", PROJ / "cybersuite.png", PROJ / "subguard.png", PROJ / "expense.png", out)
+print("final_y:", round(y, 1), "wrote", ASSETS / "og.png", PROJ / "cybersuite.png", PROJ / "subguard.png", PROJ / "expense.png", out)
